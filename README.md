@@ -125,7 +125,16 @@ if balance.Nano().Uint64() >= 3000000 {
     }
 }
 ```
-You can find full working example at `example/wallet/main.go`
+If the example exits without sending, check the balance guard. The connection
+above uses **testnet**. For a new test wallet, use `w.WalletAddress()` as the
+public receive address with a [TON testnet faucet](https://ton.chain.love/toolbox/faucets)
+listed on Chain.Love. Never enter your seed words into a faucet.
+
+After funding, fetch a fresh block with `api.CurrentMasterchainInfo` before
+calling `w.GetBalance` again. The old block still reflects the earlier balance.
+The guard checks only the 0.003 TON transfer amount, not fees.
+
+You can find the full working example at `example/wallet/main.go`.
 ### Contracts 
 Here is the description of features which allow us to trigger contract's methods
 
